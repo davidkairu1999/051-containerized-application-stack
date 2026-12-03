@@ -2,7 +2,7 @@
 
 The application joins an app-only `edge` bridge to publish its loopback port and
 the `private` internal network to reach PostgreSQL. PostgreSQL joins only the
-private network and has no published port. This separation was verified after
+private network and has no published port. This separation was added after
 the first CI candidate showed healthy containers but no host port mapping on an
 internal-only network. The integration script asserts the actual publisher is
 exactly `127.0.0.1:18051` (or the explicitly configured unprivileged port).
