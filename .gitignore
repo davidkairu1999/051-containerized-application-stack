@@ -1,0 +1,13 @@
+.venv/
+.cache/
+.tools/
+.trivy-cache/
+.scratch/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+evidence/
+*.egg-info/
+.DS_Store

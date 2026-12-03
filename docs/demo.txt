@@ -1,0 +1,13 @@
+Project 051 — sanitized demonstration
+
+The operational command is:
+P100_PROJECT=p100-051-check P100_PORT=18051 python scripts/verify_runtime.py
+
+Actual runtime output is produced by the isolated Linux CI job in
+evidence/runtime-demo.txt. Local Docker is absent on the authoring Mac.
+No runtime output has been fabricated in this document.
+
+The verifier captures readiness, CRUD responses, invalid-input rejection,
+SQL-injection literal handling, database outage/recovery, container recreation,
+full-stack persistence and scoped cleanup. Replace this pending note with
+the actual sanitized artifact after its successful execution.

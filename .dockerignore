@@ -1,0 +1,14 @@
+.git
+.venv
+.cache
+.tools
+.trivy-cache
+.scratch
+evidence
+__pycache__
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+tests
+docs

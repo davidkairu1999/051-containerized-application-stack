@@ -1,0 +1,59 @@
+name: ${P100_PROJECT:-p100-051-local}
+services:
+  app:
+    build: .
+    image: ${P100_PROJECT:-p100-051-local}-app:1.0.0
+    ports:
+      - "127.0.0.1:${P100_PORT:-18051}:8000"
+    environment:
+      DB_HOST: db
+      DB_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    networks: [private]
+    depends_on:
+      db:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/ready',timeout=4)"]
+      interval: 3s
+      timeout: 5s
+      retries: 12
+      start_period: 5s
+    labels:
+      org.project100.mission: "051"
+  db:
+    image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+    environment:
+      POSTGRES_DB: tasks
+      POSTGRES_USER: tasks
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
+    networks: [private]
+    volumes:
+      - database:/var/lib/postgresql/data
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tasks -d tasks"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    labels:
+      org.project100.mission: "051"
+networks:
+  private:
+    internal: true
+    labels:
+      org.project100.mission: "051"
+volumes:
+  database:
+    labels:
+      org.project100.mission: "051"
+secrets:
+  db_password:
+    file: .scratch/db-password
