@@ -21,7 +21,7 @@ The runtime script writes `evidence/runtime.json` with `PASS` only after functio
 
 Local source tests, audit and the final published-commit CI result are recorded below as they are actually executed. Before a successful exact-commit CI run, the container application is **not verified** and must not be classified Implemented.
 
-Image vulnerability/configuration scans are not claimed unless a recorded scan is added. Dependency auditing is separate from base-image vulnerability scanning. Neither scan proves absence of all vulnerabilities.
+Actual image and Dockerfile scan results are recorded below. Dependency auditing is separate from base-image vulnerability scanning. Neither scan proves absence of all vulnerabilities.
 
 ## Reproduce and clean up
 
@@ -35,3 +35,11 @@ Use the exact commands in the README. The verifier requires an unused `p100-051-
 - Production dependency audit: **0 known vulnerabilities** among 16 locked distributions reported by pip-audit 2.10.1. This is a point-in-time known-vulnerability check.
 - One upstream Starlette warning: the currently supported httpx test-client adapter is deprecated in favor of httpx2. Tests pass; a future lock refresh should migrate the test-only adapter.
 - Local Docker runtime and image scans: **not run**, because Docker is absent. CI runtime verification remains required before release.
+
+## Observed Linux runtime and scan — 2026-12-03
+
+[Run 47219589531](https://github.com/davidkairu1999/051-containerized-application-stack/actions/runs/47219589531) passed on source `fca554da7eb104a041a9b622e99499ba7199f847`: 30 tests, 98.90% application statement coverage, and all 13 real runtime check records. Both containers became healthy; only the application had a loopback publisher. PostgreSQL CRUD, strict invalid input, literal SQL-injection text, outage/readiness recovery, app recreation, full-stack persistence and deletion passed. Final owned container, network and volume inventories were empty. Python 3.12.16 ran on the Linux runner.
+
+The production dependency audit found no known vulnerabilities in 16 packages. Trivy 0.77.0 scanned the application image and Dockerfile: zero Dockerfile findings; the refreshed image had zero critical, 54 high, 80 medium, 89 low and 9 unknown package findings (103 unique CVEs), and no Python-package findings. These counts are the recorded source snapshot, not a clean-image claim. PostgreSQL image scanning was not performed. Three OS findings listed fixed versions; the Dockerfile now pins those exact security updates for libzstd1, login.defs and passwd. Remaining upstream findings and final exact-commit scan totals are recorded in the [batch release checkpoint](https://github.com/davidkairu1999/project100-index/blob/main/docs/batch-051-060-releases.json) when the batch is finalized.
+
+The original Bookworm candidate had two critical findings; switching to the current digest-pinned Python 3.12.16/Trixie base and removing unused package installers eliminated those critical and Python-installer findings in the observed scan. Scan findings are informational for this isolated synthetic lab; it is not a production-hardened or vulnerability-free release. See [observed-evidence.json](observed-evidence.json) and [demo.txt](demo.txt) for immutable recorded facts.

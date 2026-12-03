@@ -1,0 +1,135 @@
+{
+  "observed_source_sha": "fca554da7eb104a041a9b622e99499ba7199f847",
+  "ci_url": "https://github.com/davidkairu1999/051-containerized-application-stack/actions/runs/47219589531",
+  "runtime": {
+    "runtime": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "project": "p100-051-ci-47219589531-1",
+    "checks": [
+      {
+        "check": "loopback-only application and private database",
+        "result": [
+          {
+            "URL": "127.0.0.1",
+            "TargetPort": 8000,
+            "PublishedPort": 18051,
+            "Protocol": "tcp"
+          }
+        ]
+      },
+      {
+        "check": "initial readiness",
+        "result": {
+          "status": "ready",
+          "storage": "postgresql"
+        }
+      },
+      {
+        "check": "usable web UI served",
+        "result": true
+      },
+      {
+        "check": "create and list PostgreSQL task",
+        "result": {
+          "id": 1,
+          "title": "synthetic persistence efe15a52",
+          "done": false
+        }
+      },
+      {
+        "check": "update",
+        "result": {
+          "id": 1,
+          "title": "synthetic persistence efe15a52",
+          "done": true
+        }
+      },
+      {
+        "check": "invalid input",
+        "result": "six rejected requests"
+      },
+      {
+        "check": "SQL injection text",
+        "result": "stored and removed as literal data"
+      },
+      {
+        "check": "database outage",
+        "result": {
+          "ready": 503,
+          "live": 200
+        }
+      },
+      {
+        "check": "database recovery",
+        "result": {
+          "status": "ready",
+          "storage": "postgresql"
+        }
+      },
+      {
+        "check": "app container recreation",
+        "result": {
+          "container_changed": true,
+          "task_persisted": true
+        }
+      },
+      {
+        "check": "full stack restart",
+        "result": {
+          "task_persisted": true,
+          "volume_retained": true
+        }
+      },
+      {
+        "check": "delete",
+        "result": "task absent"
+      },
+      {
+        "check": "cleanup",
+        "result": {
+          "container": [],
+          "network": [],
+          "volume": []
+        }
+      }
+    ],
+    "status": "PASS",
+    "owns_stack": true,
+    "functional_checks": "PASS",
+    "cleanup": {
+      "container": [],
+      "network": [],
+      "volume": []
+    }
+  },
+  "scans": {
+    "archive_sha256": "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6",
+    "config": {
+      "exit_code": 0,
+      "findings_by_severity": {},
+      "results": 1,
+      "status": "scanned"
+    },
+    "config_scope": "Dockerfile; runtime checks validate Compose with docker compose config",
+    "image": {
+      "exit_code": 0,
+      "findings_by_severity": {
+        "HIGH": 54,
+        "LOW": 89,
+        "MEDIUM": 80,
+        "UNKNOWN": 9
+      },
+      "results": 2,
+      "status": "scanned"
+    },
+    "policy": "informational findings; unavailable scans explicitly reported",
+    "scanner": "Trivy",
+    "version": "0.77.0"
+  },
+  "unit_tests": 30,
+  "coverage_percent": 98.9010989010989,
+  "dependency_audit": {
+    "packages": 16,
+    "known_vulnerabilities": 0
+  },
+  "followup": "Three listed fixed OS package versions are now pinned in Dockerfile; final exact-commit scan belongs to the batch release checkpoint."
+}
