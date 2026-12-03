@@ -9,7 +9,7 @@ services:
       DB_HOST: db
       DB_PASSWORD_FILE: /run/secrets/db_password
     secrets: [db_password]
-    networks: [private]
+    networks: [edge, private]
     depends_on:
       db:
         condition: service_healthy
@@ -46,6 +46,9 @@ services:
     labels:
       org.project100.mission: "051"
 networks:
+  edge:
+    labels:
+      org.project100.mission: "051"
   private:
     internal: true
     labels:

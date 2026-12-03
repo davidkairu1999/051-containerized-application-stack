@@ -57,7 +57,20 @@ try:
     start()
     status = compose("ps", "--format", "json", capture=True).stdout
     (EVIDENCE / "containers.jsonl").write_text(status)
-    check("initial readiness", request("/ready"))
+    containers = [json.loads(line) for line in status.splitlines() if line.strip()]
+    application = next(item for item in containers if item["Service"] == "app")
+    database = next(item for item in containers if item["Service"] == "db")
+    publishers = application.get("Publishers") or []
+    assert len(publishers) == 1
+    assert publishers[0] == {
+        "URL": "127.0.0.1",
+        "TargetPort": 8000,
+        "PublishedPort": int(PORT),
+        "Protocol": "tcp",
+    }
+    assert not database.get("Publishers")
+    check("loopback-only application and private database", publishers)
+    check("initial readiness", wait_ready())
     check("usable web UI served", "Your tasks. Persisted." in request("/"))
     assert "Your tasks. Persisted." in request("/")
     title = "synthetic persistence " + uuid.uuid4().hex[:8]
